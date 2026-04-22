@@ -55,6 +55,18 @@ A user story is **done** when:
 - [ ] The app starts without errors.
 - [ ] No unrelated files were modified.
 
+### Step 6 — Commit to git
+Once all done criteria are met, commit the change:
+
+```bash
+git add -A
+git commit -m "<US-XX>: <short description of what was implemented>"
+```
+
+- The commit message must start with the user story ID (e.g. `US-01`).
+- One commit per user story. Do not bundle multiple stories in one commit.
+- Do not commit if any test is failing or the app does not start.
+
 ---
 
 ## Project Structure
@@ -159,4 +171,8 @@ alembic revision --autogenerate -m "<description>"
 
 # Apply migrations
 alembic upgrade head
+
+# Commit a completed user story
+git add -A
+git commit -m "US-XX: <short description>"
 ```
