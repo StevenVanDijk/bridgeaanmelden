@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Uitnodigingen — Bridge Club{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Uitnodigingen</h1>
+
+  <form method="post" action="/beheer/uitnodigingen" class="form-inline">
+    <label for="email">E-mailadres</label>
+    <input type="email" id="email" name="email" required placeholder="naam@voorbeeld.nl">
+    <button type="submit" class="btn btn-primary">Uitnodiging genereren</button>
+  </form>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>E-mail</th>
+        <th>Aangemaakt</th>
+        <th>Status</th>
+        <th>Link</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for inv in invitations %}
+      <tr>
+        <td>{{ inv.email }}</td>
+        <td>{{ inv.aangemaakt_op.strftime('%d-%m-%Y') }}</td>
+        <td>
+          {% if inv.gebruikt_op %}
+            <span class="badge badge-success">Gebruikt</span>
+          {% else %}
+            <span class="badge badge-warning">Open</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if not inv.gebruikt_op %}
+            <code>/invite/{{ inv.token }}</code>
+          {% else %}
+            —
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">Nog geen uitnodigingen verstuurd.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

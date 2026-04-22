@@ -1,0 +1,29 @@
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+from starlette.middleware.sessions import SessionMiddleware
+
+load_dotenv()
+
+from app.auth import SECRET_KEY  # noqa: E402 — must be after load_dotenv
+from app.database import Base, engine  # noqa: E402
+from app.routes import admin, auth, evenings, members, registrations  # noqa: E402
+
+# Create all tables (no-op if they already exist; Alembic handles migrations)
+Base.metadata.create_all(bind=engine)
+
+app = FastAPI(title="Bridge Club Aanmeldingsapp", docs_url=None, redoc_url=None)
+
+app.add_middleware(SessionMiddleware, secret_key=SECRET_KEY)
+
+STATIC_DIR = Path(__file__).parent / "static"
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+app.include_router(auth.router)
+app.include_router(evenings.router)
+app.include_router(registrations.router)
+app.include_router(members.router)
+app.include_router(admin.router)

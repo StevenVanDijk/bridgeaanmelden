@@ -1,0 +1,211 @@
+/* ── Reset & base ──────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-primary:   #1e3a5f;
+  --color-secondary: #2e6da4;
+  --color-accent:    #d4a017;
+  --color-bg:        #f5f5f5;
+  --color-card:      #ffffff;
+  --color-text:      #1a1a1a;
+  --color-muted:     #666666;
+  --color-error:     #c0392b;
+  --color-success:   #27ae60;
+  --color-warning:   #e67e22;
+  --radius:          8px;
+  --shadow:          0 2px 8px rgba(0,0,0,.1);
+  --max-width:       640px;
+}
+
+html { font-size: 16px; }
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; }
+
+a { color: var(--color-secondary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Navbar ─────────────────────────────────────────────────────────────────── */
+.navbar {
+  background: var(--color-primary);
+  color: #fff;
+  padding: .75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.nav-brand {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.nav-links a { color: rgba(255,255,255,.9); font-size: .9rem; }
+.nav-links a:hover { color: #fff; text-decoration: none; }
+.nav-user { font-size: .85rem; color: rgba(255,255,255,.7); }
+
+/* ── Container ──────────────────────────────────────────────────────────────── */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* ── Card ───────────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--color-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.card h2 { font-size: 1.1rem; margin-bottom: .75rem; color: var(--color-primary); }
+.card h1 { font-size: 1.4rem; margin-bottom: .75rem; color: var(--color-primary); }
+
+/* ── Buttons ────────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-block;
+  padding: .6rem 1.2rem;
+  border-radius: var(--radius);
+  font-size: .95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: opacity .15s;
+}
+.btn:hover { opacity: .85; text-decoration: none; }
+
+.btn-primary  { background: var(--color-secondary); color: #fff; }
+.btn-secondary { background: #e0e0e0; color: var(--color-text); }
+.btn-danger   { background: var(--color-error); color: #fff; }
+
+.action-buttons { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1rem; }
+
+/* ── Alerts ─────────────────────────────────────────────────────────────────── */
+.alert {
+  border-radius: var(--radius);
+  padding: .75rem 1rem;
+  margin-bottom: 1rem;
+  font-size: .95rem;
+}
+.alert-error   { background: #fdecea; color: var(--color-error); border: 1px solid #f5c6c6; }
+.alert-success { background: #eafaf1; color: var(--color-success); border: 1px solid #a9dfbf; }
+.alert-info    { background: #eaf3fb; color: var(--color-secondary); border: 1px solid #aed6f1; }
+
+/* ── Participant list ────────────────────────────────────────────────────────── */
+.participant-list { list-style: none; }
+
+.participant-item {
+  padding: .6rem 0;
+  border-bottom: 1px solid #eee;
+  font-size: .95rem;
+}
+.participant-item:last-child { border-bottom: none; }
+.participant-item.combipaar { color: var(--color-secondary); }
+.participant-item em { color: var(--color-muted); font-size: .85rem; }
+
+/* ── Badge ──────────────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  background: var(--color-secondary);
+  color: #fff;
+  border-radius: 12px;
+  padding: .1rem .55rem;
+  font-size: .8rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+.badge-success { background: var(--color-success); }
+.badge-warning { background: var(--color-warning); }
+
+/* ── Page header ─────────────────────────────────────────────────────────────── */
+.page-header { padding: 1rem 0 .25rem; }
+.page-header h1 { font-size: 1.6rem; color: var(--color-primary); }
+.page-header .subtitle { color: var(--color-muted); font-size: .95rem; }
+
+/* ── Tables ─────────────────────────────────────────────────────────────────── */
+.data-table { width: 100%; border-collapse: collapse; font-size: .9rem; margin-top: 1rem; }
+.data-table th { background: var(--color-primary); color: #fff; padding: .5rem .75rem; text-align: left; }
+.data-table td { padding: .5rem .75rem; border-bottom: 1px solid #eee; }
+.data-table code { font-size: .8rem; word-break: break-all; }
+
+/* ── Forms ──────────────────────────────────────────────────────────────────── */
+.form-inline { display: flex; gap: .5rem; flex-wrap: wrap; align-items: flex-end; margin-bottom: 1rem; }
+.form-inline label { font-size: .9rem; font-weight: 600; }
+.form-inline input {
+  padding: .5rem .75rem;
+  border: 1px solid #ccc;
+  border-radius: var(--radius);
+  font-size: .95rem;
+  flex: 1;
+  min-width: 200px;
+}
+
+/* ── Install prompt ─────────────────────────────────────────────────────────── */
+.install-prompt {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  box-shadow: var(--shadow);
+  max-width: calc(var(--max-width) - 2rem);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  z-index: 100;
+}
+.install-prompt button {
+  background: rgba(255,255,255,.2);
+  border: none;
+  color: #fff;
+  border-radius: var(--radius);
+  padding: .35rem .75rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ── Login / offline cards ──────────────────────────────────────────────────── */
+.login-card, .offline-card { max-width: 420px; margin: 2rem auto; text-align: center; }
+.login-card p, .offline-card p { color: var(--color-muted); margin: .75rem 0; }
+.btn-google { margin-top: 1rem; }
+
+/* ── Empty state ─────────────────────────────────────────────────────────────── */
+.empty-state { color: var(--color-muted); font-style: italic; padding: .5rem 0; }
+
+/* ── Footer ─────────────────────────────────────────────────────────────────── */
+footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: .85rem;
+  color: var(--color-muted);
+  border-top: 1px solid #e0e0e0;
+  margin-top: 1rem;
+}

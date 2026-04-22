@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Deelnemers — Bridge Club{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <h1>Bridge Club</h1>
+  {% if next_evening %}
+    <p class="subtitle">Volgende avond: <strong>{{ next_evening.datum.strftime('%A %-d %B %Y') }}</strong></p>
+  {% else %}
+    <p class="subtitle">Geen komende avonden gepland.</p>
+  {% endif %}
+</section>
+
+{% if next_evening %}
+  {% set active = registrations | selectattr('status', 'ne', 'afgemeld') | list %}
+  {% set pairs = active | selectattr('person2_id') | list %}
+  {% set solo = active | rejectattr('person2_id') | list %}
+
+  <section class="card">
+    <h2>Aangemelde paren <span class="badge">{{ pairs | length }}</span></h2>
+
+    {% if pairs %}
+      <ul class="participant-list">
+        {% for reg in pairs | sort(attribute='person1.voornaam') %}
+          <li class="participant-item {% if reg.status == 'combipaar' %}combipaar{% endif %}">
+            <span class="pair-names">
+              {{ reg.person1.voornaam }} {{ reg.person1.achternaam }}
+              &amp;
+              {{ reg.person2.voornaam }} {{ reg.person2.achternaam }}
+              {% if reg.status == 'combipaar' %}<em>(combipaar)</em>{% endif %}
+              {% if reg.status == 'invaller' %}<em>(invaller: {{ reg.substitute_name }})</em>{% endif %}
+            </span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty-state">Nog geen paren aangemeld.</p>
+    {% endif %}
+  </section>
+
+  {% if solo %}
+  <section class="card">
+    <h2>Losse aanmeldingen</h2>
+    <ul class="participant-list">
+      {% for reg in solo | sort(attribute='person1.voornaam') %}
+        <li class="participant-item">
+          {{ reg.person1.voornaam }} {{ reg.person1.achternaam }}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if current_user %}
+  <div class="action-buttons">
+    <a href="/aanmelden" class="btn btn-primary">Aanmelden</a>
+    <a href="/aanmelden/wijzigen" class="btn btn-secondary">Wijziging doorgeven</a>
+  </div>
+  {% else %}
+  <div class="action-buttons">
+    <a href="/login" class="btn btn-primary">Inloggen om aan te melden</a>
+  </div>
+  {% endif %}
+{% endif %}
+
+<!-- iOS install prompt (hidden by default, shown via JS) -->
+<div id="ios-install-prompt" class="install-prompt" hidden>
+  <p>
+    <strong>Installeer de app:</strong>
+    Tik op <strong>Delen</strong> &#8594; <strong>Zet op beginscherm</strong>
+  </p>
+  <button onclick="this.parentElement.setAttribute('hidden','')">Sluiten</button>
+</div>
+{% endblock %}

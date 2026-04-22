@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1e3a5f">
+  <title>{% block title %}Bridge Club{% endblock %}</title>
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="stylesheet" href="/static/style.css">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <a href="/" class="nav-brand">&#9824; Bridge Club</a>
+    <div class="nav-links">
+      {% if current_user %}
+        <span class="nav-user">{{ current_user.voornaam }}</span>
+        <a href="/aanmelden">Aanmelden</a>
+        <a href="/aanmelden/wijzigen">Wijzigen</a>
+        {% if current_user.role in ['wedstrijdleider', 'admin'] %}
+          <a href="/beheer/avonden">Avonden</a>
+          <a href="/beheer/aanmeldingen">Overzicht</a>
+          <a href="/beheer/loslopers">Loslopers</a>
+        {% endif %}
+        {% if current_user.role == 'admin' %}
+          <a href="/beheer/seizoenen">Seizoenen</a>
+          <a href="/leden">Leden</a>
+          <a href="/beheer/uitnodigingen">Uitnodigingen</a>
+        {% endif %}
+        <a href="/logout">Uitloggen</a>
+      {% else %}
+        <a href="/login" class="btn btn-primary">Inloggen</a>
+      {% endif %}
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+  {% if request.query_params.get('error') %}
+    <div class="alert alert-error">
+      Er is een fout opgetreden. Probeer het opnieuw.
+    </div>
+  {% endif %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer>
+  <p><a href="/privacy">Privacybeleid</a></p>
+</footer>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/static/sw.js');
+  }
+
+  // iOS install prompt
+  const isIos = /iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase());
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
+  if (isIos && !isStandalone && !sessionStorage.getItem('ios-prompt-shown')) {
+    document.getElementById('ios-install-prompt')?.removeAttribute('hidden');
+    sessionStorage.setItem('ios-prompt-shown', '1');
+  }
+</script>
+
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

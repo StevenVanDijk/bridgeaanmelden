@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Avonden — Bridge Club{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Clubavonden</h1>
+  {% for e in evenings %}
+    <p>{{ e.datum }} — {{ e.type }}</p>
+  {% else %}
+    <p>Geen avonden gevonden.</p>
+  {% endfor %}
+</section>
+{% endblock %}

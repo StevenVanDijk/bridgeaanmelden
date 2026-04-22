@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Seizoenen — Bridge Club{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Seizoenen</h1>
+  {% for s in seasons %}
+    <p>{{ s.naam }} ({{ s.start_datum }} – {{ s.eind_datum }}){% if s.actief %} — <strong>Actief</strong>{% endif %}</p>
+  {% else %}
+    <p>Geen seizoenen gevonden.</p>
+  {% endfor %}
+</section>
+{% endblock %}

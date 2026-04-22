@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Inloggen — Bridge Club{% endblock %}
+
+{% block content %}
+<section class="card login-card">
+  <h1>Bridge Club Aanmeldingsapp</h1>
+
+  {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+  {% endif %}
+
+  <p>Log in met je Google-account om je aan te melden voor clubavonden.</p>
+  <p>Heb je nog geen account? Vraag de beheerder om een uitnodigingslink.</p>
+
+  <a href="/login" class="btn btn-primary btn-google">
+    Inloggen met Google
+  </a>
+</section>
+{% endblock %}
